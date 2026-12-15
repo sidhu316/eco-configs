@@ -1,3 +1,7 @@
+# Apollo | Actions
+# Defeat an undead mob for a 5% chance to recover three hearts.
+# The heal has a 20-second cooldown.
+
 # Ancient Blessings | Apollo
 enabled: true
 

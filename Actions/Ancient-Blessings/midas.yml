@@ -1,3 +1,7 @@
+# Midas | Actions
+# Mine natural ore for a 3% chance to earn $10–$50.
+# Payouts have a 30-second cooldown and require Vault and an economy provider.
+
 # Actions Premium | Blessing of Midas
 enabled: true
 

@@ -1,3 +1,7 @@
+# Last Stand | Actions
+# Below 20% health, periodic checks can grant Resistance II for six seconds and Regeneration II for five seconds.
+# The ability has a 90-second cooldown.
+
 # Last Stand | Survival | Check every 5 ticks
 enabled: true
 

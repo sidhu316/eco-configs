@@ -1,3 +1,7 @@
+# Phoenix | Actions
+# Taking a hit at two hearts or less has a 5% chance to heal you and grant fire resistance.
+# The rescue has a five-minute cooldown.
+
 # Ancient Blessings | Phoenix
 # Checks health BEFORE the hit. 4 health points = 2 hearts.
 enabled: true

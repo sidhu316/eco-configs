@@ -1,3 +1,8 @@
+# Copperback | EcoPets
+# This craftable mining pet levels up from natural copper ore.
+# Its bonus ingot chance rises with level, and level 20 awards four copper blocks.
+
+# Crafting the spawn egg requires ecopets.craft.copperback.
 spawn-egg:
   item: blaze_spawn_egg unbreaking:1 hide_enchants
   lore:
@@ -18,6 +23,7 @@ spawn-egg:
   craftable: true
   enabled: true
   name: '&6Copperback&f Pet Spawn Egg'
+# Each natural copper ore or deepslate copper ore mined grants 2 pet XP.
 xp-gain-methods:
 - value: 2
   id: mine_block
@@ -70,12 +76,14 @@ rewards-description:
   - '   &8a bonus ingot when mining natural copper ore.'
   '20':
   - '&8» &8Master Prospector reward: &e4 copper blocks&8.'
+# Reaching level 20 awards four copper blocks.
 level-up-effects:
 - args:
     items:
     - copper_block 4
     require: '%level% = 20'
   id: give_item
+# Bonus ingot chance is 4% plus 1 percentage point per pet level.
 effects:
 - args:
     chance: '4 + %level%'

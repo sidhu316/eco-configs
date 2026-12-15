@@ -1,7 +1,12 @@
+# Runebound Ravager | EcoMobs
+# A manual-spawn arena boss with 160 HP and a purple boss bar.
+# It applies Weakness for four seconds, takes 35% less projectile damage, and can drop a diamond.
+
 mob: "ravager health:160 attack-damage:12 follow-range:32"
 display-name: "&5&lRunebound Ravager &8| &d%health%/%max_health% ♥"
 lifespan: 600
 
+# Melee hits apply Weakness I to the player and spawn purple particles.
 effects:
   damage-player:
     - id: potion_effect
@@ -18,11 +23,13 @@ effects:
         particle: "dust:8b54db:2"
         amount: 16
 
+# Projectiles deal 65% of their normal damage before other reductions.
 defence:
   can-mount: false
   damage-modifiers:
     projectile: 0.65
 
+# Amethyst is guaranteed. The diamond has its own 20% roll.
 drops:
   experience: 40
   items:
@@ -39,6 +46,7 @@ boss-bar:
   style: notched_10
   radius: 32
 
+# Natural spawning is omitted. Totems, eggs, and scheduled spawning are disabled.
 spawn:
   totem:
     enabled: false

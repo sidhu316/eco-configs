@@ -1,3 +1,7 @@
+# Bloodlust | Actions
+# Defeat mobs within 15 seconds of each other to build a kill streak.
+# Each stack adds 5% damage, up to 30%.
+
 # Bloodlust | Actions Premium
 # Private per-player counters. One timer, refreshed even at maximum streak.
 enabled: true

@@ -1,3 +1,7 @@
+# Blood Zombie | EcoMobs
+# A manual-spawn zombie with 40 HP and a red boss bar.
+# It heals itself on hits and can drop redstone.
+
 
 mob: "zombie health:40 attack-damage:5 follow-range:24"
 display-name: "&4&lBlood Zombie &8| &c%health%/%max_health% ♥"
@@ -12,6 +16,7 @@ custom-ai:
   target-goals: []
   entity-goals: []
 
+# On a hit, Instant Damage targets the undead zombie itself and heals it.
 effects:
   damage-player:
     - id: potion_effect
@@ -53,6 +58,7 @@ boss-bar:
   style: progress
   radius: 24
 
+# Natural spawning is omitted. Totems, eggs, and scheduled spawning are disabled.
 spawn:
   totem:
     enabled: false

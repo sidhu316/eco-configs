@@ -14,7 +14,7 @@ notes={
 'bloodlust':"Defeat mobs within 15 seconds of each other to build a kill streak. Each stack adds 5% damage, up to 30%.",
 'combo':"Land consecutive melee hits to build a combo. Each hit after the first adds 5% damage, up to 25%.",
 'execution':"Melee, bow, and trident attacks deal 50% more damage when the target mob is below 15% health.",
-'last_stand':"Taking a hit below 20% health grants brief Resistance and Regeneration. The ability has a 90-second cooldown.",
+'last_stand':"Below 20% health, periodic checks can grant Resistance II for six seconds and Regeneration II for five seconds. The ability has a 90-second cooldown.",
 'perfect_dodge':"Start sneaking just before impact for a 40% chance to avoid a hit. A successful dodge has an eight-second cooldown.",
 'blood_zombie':"A manual-spawn zombie with 40 HP and a red boss bar. It heals itself on hits and can drop redstone.",
 'dune_warden':"A manual-spawn husk with 48 HP and a yellow boss bar. Its hits slow players for three seconds.",

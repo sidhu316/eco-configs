@@ -1,3 +1,7 @@
+# Perfect Dodge | Actions
+# Start sneaking just before impact for a 40% chance to avoid a hit.
+# A successful dodge has an eight-second cooldown.
+
 # Perfect Dodge | Actions Premium
 enabled: true
 

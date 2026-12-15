@@ -1,3 +1,7 @@
+# Combo | Actions
+# Land consecutive melee hits to build a combo.
+# Each hit after the first adds 5% damage, up to 25%.
+
 # Combo | The first hit starts the chain. Each follow-up adds 5%.
 enabled: true
 effects:

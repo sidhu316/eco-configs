@@ -1,3 +1,7 @@
+# Hades | Actions
+# Defeat a mob for a 4% chance to recover two hearts.
+# The heal has a 15-second cooldown.
+
 # Ancient Blessings | Hades
 enabled: true
 

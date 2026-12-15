@@ -1,3 +1,7 @@
+# Poseidon | Actions
+# Catch a fish for a 1% chance to reel in bonus treasure, including a nautilus shell or Heart of the Sea.
+# The effect has a 30-second cooldown.
+
 # Ancient Blessings | Poseidon
 # The treasure weights apply only after the 1% roll succeeds.
 enabled: true

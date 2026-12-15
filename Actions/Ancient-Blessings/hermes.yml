@@ -1,3 +1,7 @@
+# Hermes | Actions
+# Taking fall damage has a 10% chance to cancel the damage and grant Speed II for five seconds.
+# The effect has a 30-second cooldown.
+
 # Ancient Blessings | Hermes
 enabled: true
 

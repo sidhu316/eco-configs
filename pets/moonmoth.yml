@@ -1,3 +1,8 @@
+# Moonmoth | EcoPets
+# This craftable archery pet levels up from bow hits on phantoms, skeletons, strays, and bogged at night.
+# It increases arrow damage against those mobs by 1% per level.
+
+# Crafting the spawn egg requires ecopets.craft.moonmoth.
 spawn-egg:
   item: phantom_spawn_egg unbreaking:1 hide_enchants
   lore:
@@ -18,6 +23,7 @@ spawn-egg:
   craftable: true
   enabled: true
   name: '&bMoonmoth&f Pet Spawn Egg'
+# Bow hits on the listed mobs grant 2 pet XP at night.
 xp-gain-methods:
 - id: bow_attack
   value: 2
@@ -67,6 +73,7 @@ rewards-description:
   '1':
   - '&8» &bMoonshot &7grants &a+%moonshot_bonus%% &7arrow damage'
   - '&7   against phantoms, skeletons, strays, and bogged at night.'
+# At night, each pet level adds 1% arrow damage against the listed mobs.
 effects:
 - args:
     multiplier: '1 + %level% * 0.01'

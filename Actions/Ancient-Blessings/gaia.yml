@@ -1,3 +1,7 @@
+# Gaia | Actions
+# Harvest a mature crop for a 5% chance to earn bonus produce and $5–$25.
+# Requires Vault and an economy provider.
+
 # Actions Premium | Blessing of Gaia
 enabled: true
 

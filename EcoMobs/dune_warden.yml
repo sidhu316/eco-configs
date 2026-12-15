@@ -1,3 +1,7 @@
+# Dune Warden | EcoMobs
+# A manual-spawn husk with 48 HP and a yellow boss bar.
+# Its hits slow players for three seconds.
+
 mob: "husk health:48 attack-damage:6 follow-range:24"
 display-name: "&6&lDune Warden &8| &e%health%/%max_health% ♥"
 lifespan: 300
@@ -5,6 +9,7 @@ lifespan: 300
 equipment:
   chest: chainmail_chestplate
 
+# The player hit by the husk receives Slowness I for 60 ticks.
 effects:
   damage-player:
     - id: potion_effect
@@ -35,6 +40,7 @@ boss-bar:
   style: progress
   radius: 24
 
+# Natural spawning is omitted. Totems, eggs, and scheduled spawning are disabled.
 spawn:
   totem:
     enabled: false

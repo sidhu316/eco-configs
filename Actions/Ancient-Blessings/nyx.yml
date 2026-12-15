@@ -1,3 +1,7 @@
+# Nyx | Actions
+# Defeat a mob at night for a 3% chance to become invisible for ten seconds.
+# The effect has a 30-second cooldown.
+
 # Ancient Blessings | Nyx
 enabled: true
 

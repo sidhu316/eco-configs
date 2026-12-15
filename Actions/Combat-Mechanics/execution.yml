@@ -1,3 +1,6 @@
+# Execution | Actions
+# Melee, bow, and trident attacks deal 50% more damage when the target mob is below 15% health.
+
 # Execution | Actions Premium
 enabled: true
 
