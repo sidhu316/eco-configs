@@ -1,46 +1,9 @@
 # Shadow Enderman | EcoMobs
-# Break the veil, then track the glowing silhouette during the blackout.
+# Look for its glowing outline after it blinds you.
 
 mob: "enderman health:60 attack-damage:9 follow-range:24"
-display-name: "&5&lShadow Enderman &8| &dPhase %stage%/%max_stages%"
+display-name: "&5&lShadow Enderman &8| &d%health%/%max_health% ♥"
 lifespan: 300
-
-damage-stages:
-  1:
-    mode: health
-    health: 24
-  2:
-    mode: health
-    health: 36
-    start-effects:
-      # The mob is the victim in stage effects. Outline it for six seconds.
-      - id: potion_effect
-        args:
-          effect: glowing
-          level: 1
-          duration: 120
-          apply_to_player: false
-          particles: false
-      # The player who breaks the veil loses vision for three seconds.
-      - id: potion_effect
-        args:
-          effect: blindness
-          level: 1
-          duration: 60
-          apply_to_player: true
-      - id: send_message
-        args:
-          action_bar: true
-          message: "&5&lVEIL BROKEN &8| &fFollow the glowing outline"
-      - id: spawn_particle
-        args:
-          particle: portal
-          amount: 32
-      - id: play_sound
-        args:
-          sound: ENTITY_ENDERMAN_STARE
-          volume: 0.8
-          pitch: 0.9
 
 effects:
   damage-player:
@@ -53,6 +16,15 @@ effects:
         apply_to_player: true
         cooldown: 8
         send_cooldown_message: false
+
+    # Outline the Enderman so its position stays visible during the blackout.
+    - id: potion_effect
+      args:
+        effect: glowing
+        level: 1
+        duration: 80 # Four seconds
+        apply_to_player: false
+        particles: false
 
 drops:
   experience: 22

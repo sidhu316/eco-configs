@@ -19,7 +19,7 @@ notes={
 'blood_zombie':"A manual-spawn zombie with 40 HP and a red boss bar. It heals itself on hits and can drop redstone.",
 'dune_warden':"A manual-spawn husk with 48 HP and a yellow boss bar. Its hits slow players for three seconds.",
 'runebound_ravager':"A manual-spawn arena boss with 160 HP and a purple boss bar. It applies Weakness for four seconds, takes 35% less projectile damage, and can drop a diamond.",
-'shadow_enderman':'Break the shadow veil to trigger a blackout. The Enderman glows as its second phase begins, giving you a brief outline to track while your vision is limited.',
+'shadow_enderman':'A 60 HP Enderman that briefly blinds players it hits. It glows after striking, giving players an outline to track through the darkness.',
 'thunder_creeper':'Land three hits to shatter the storm shell. Sparks and a crack reveal the core, which takes 50% extra projectile damage. Destroy it before the blast to salvage a lightning rod.',
 'copperback':"This craftable mining pet levels up from natural copper ore. Its bonus ingot chance rises with level, and level 20 awards four copper blocks.",
 'moonmoth':"This craftable archery pet levels up from bow hits on phantoms, skeletons, strays, and bogged at night. It increases arrow damage against those mobs by 1% per level."}
