@@ -1,6 +1,6 @@
 # Sid’s Eco Configs
 
-A collection of 15 YAML configurations for Minecraft Java 1.21.x servers using Actions Premium and EcoMobs Premium.
+A collection of 15 YAML configurations for Minecraft Java 1.21.x servers using Actions and EcoMobs Premium.
 
 **[Browse the live catalog](https://sidhu316.github.io/eco-configs/)** · **[Download the server pack](https://sidhu316.github.io/eco-configs/downloads/Sid-Eco.zip)**
 

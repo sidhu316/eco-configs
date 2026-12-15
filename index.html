@@ -135,7 +135,7 @@
       <div class="container">
         <p class="eyebrow">Minecraft Java 1.21</p>
         <h1 id="page-title">Sid’s Eco Configs</h1>
-        <p>YAML configurations for the <strong>Actions Premium</strong> and <strong>EcoMobs Premium</strong> plugins. Add custom blessings and combat mechanics with Actions, or spawn the Blood Zombie with EcoMobs.</p>
+        <p>YAML configurations for the <strong>Actions</strong> and <strong>EcoMobs Premium</strong> plugins. Add custom blessings and combat mechanics with Actions, or spawn the Blood Zombie with EcoMobs.</p>
         <div class="row">
           <a class="button primary" href="downloads/Sid-Eco.zip" download>Download server pack</a>
           <button id="help">Installation guide</button>
@@ -227,7 +227,7 @@
         const card = cardTemplate.content.firstElementChild.cloneNode(true);
         card.dataset.group = config.group;
         card.querySelector('.category').textContent = config.group;
-        card.querySelector('.plugin').textContent = config.group === 'EcoMobs' ? 'EcoMobs Premium' : 'Actions Premium';
+        card.querySelector('.plugin').textContent = config.group === 'EcoMobs' ? 'EcoMobs Premium' : 'Actions';
         card.querySelector('h3').textContent = config.name;
         card.querySelector('p').textContent = config.info;
 
@@ -251,7 +251,7 @@
         ? config.target + config.id + '.yml'
         : 'Back up your configurations. Extract the pack at your server root, or copy individual files to the matching folder. Midas and Gaia require a Vault economy.';
       preview.textContent = config ? config.code : [
-        'Actions Premium', 'plugins/Actions/actions/', '/actions reload', '',
+        'Actions', 'plugins/Actions/actions/', '/actions reload', '',
         'EcoMobs Premium', 'plugins/EcoMobs/mobs/', '/ecomobs reload', '/ecomobs spawn blood_zombie'
       ].join('\n');
       if (config) get('#save').href = config.path;
