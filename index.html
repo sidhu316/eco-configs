@@ -1,43 +1,276 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sid’s Eco Configs</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 5% 60px;background:radial-gradient(ellipse 70% 430px at 84% 0,#30204f,transparent),#110f19;color:#faf7ff;font:16px/1.5 system-ui;color-scheme:dark}header,nav,footer,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #ffffff20}header strong{margin-right:auto}h1{font-size:clamp(34px,6vw,68px);line-height:1.04;letter-spacing:-.06em;margin:18px 0}h1 span,small{color:#c7a5ff}p,footer{color:#bbb5cf}small,footer{font: bold 12px monospace;letter-spacing:.07em}section{padding:48px 0 16px}button,a,input{font:600 14px system-ui;border:1px solid #413950;border-radius:9px;padding:11px 15px;background:#211d30;color:inherit;text-decoration:none;cursor:pointer}input{flex:1;min-width:180px;cursor:text}button:hover,a:hover{border-color:#c9aaff}.active,.primary{background:#c4a1ff;color:#211033}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}article,dialog{border:1px solid #393149;background:#1c1928;border-radius:16px;padding:22px}article{display:flex;flex-direction:column}article p{flex:1;font-size:15px;margin:7px 0 22px}h2{margin:14px 0 0;letter-spacing:-.035em}.line{justify-content:space-between}svg{width:46px;height:46px}header svg{width:32px;height:32px}dialog{width:min(720px,95vw);color:inherit}dialog::backdrop{background:#07050bce}pre{background:#100e18;padding:15px;overflow:auto;max-height:42vh;border-radius:9px;line-height:1.6;color:#dbcdff}footer{margin-top:30px}#total{font-size:14px}#path{overflow-wrap:anywhere}
-</style>
-<header><strong>SID / ECO</strong><button id="help">Install guide</button><a class="primary" href="downloads/Sid-Eco.zip" download>↓ Download all</a></header>
-<section><small>MINECRAFT JAVA &nbsp; / &nbsp; 1.21 SERIES</small><h1>Sid’s <span>Eco Configs</span></h1><p>Browse blessings, combat mechanics and custom mobs. Preview the YAML or download a server pack.</p></section>
-<nav><input type="search" placeholder="Search configs…" aria-label="Search configs"></nav>
-<p id="total" aria-live="polite"></p><main></main><footer>BY SID · ACTIONS + ECOMOBS</footer>
-<dialog><div class="line"><strong id="title"></strong><button id="close">Close ×</button></div><p id="path"></p><pre></pre><div id="tools"><button id="copy">Copy YAML</button> <a download id="save">↓ Download</a></div></dialog>
-<script src="catalog.js"></script>
-<script>
-const $=s=>document.querySelector(s),modal=$('dialog'),nav=$('nav'),search=$('input');
-const pixels=['...aa...|..abba..|.abbcca.|abbccdda|abccddda|.acddda.|..adda..|...aa...','......aa|.....aba|....aba.|...aba..|a.aba...|.aaa....|.dda....|dd..a...','aaaaaaaa|abbbbbba|abbbbbba|addbbdda|acbbbbca|acddddca|acccccca|aaaaaaaa'];
-function icon(i){
- const palette=['bc94ff 74e3ff fbc663 ff8093','ff9a7e ffd26d','7bd2a0'][i],color='#'+palette.split(' ')[configs.indexOf(currentIcon)%palette.split(' ').length];
- let box='<svg aria-hidden="true" viewBox="0 0 8 8" shape-rendering="crispEdges">';
- pixels[i].split('|').forEach((r,y)=>[...r].forEach((v,x)=>{if(v!='.')box+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+({a:color,b:'#fff',c:color,d:'#523673'})[v]+'" opacity="'+(v=='c'?0.6:1)+'"/>'}));return box+'</svg>'
-}
-let currentIcon,filter='All';
-const groups=['All',...new Set(configs.map(x=>x.group))];
-for(const g of groups){let b=document.createElement('button');b.textContent=g;b.onclick=()=>{filter=g;render()};nav.insertBefore(b,search)}
-function render(){
- nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.textContent===filter));
- const list=configs.filter(x=>(filter==='All'||x.group===filter)&&[x.name,x.id,x.info,x.group].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
- $('#total').textContent=list.length?list.length+' of '+configs.length+' configs':'No matches. Try another name or category.';
- $('main').replaceChildren();
- for(const x of list){
- let card=document.createElement('article');currentIcon=x;
- card.innerHTML='<div class="line">'+icon(groups.indexOf(x.group)-1)+'<small></small></div><h2></h2><p></p><div class="line"><button>View YAML</button><a download>↓ .yml</a></div>';
- card.querySelector('small').textContent=x.group.toUpperCase();card.querySelector('h2').textContent=x.name;card.querySelector('p').textContent=x.info;card.querySelector('a').href=x.path;
- card.querySelector('button').onclick=()=>openCard(x);$('main').append(card)
- }}
-function openCard(x){
- $('#tools').hidden=!x;$('#title').textContent=x?x.name:'Installation';$('#copy').textContent='Copy YAML';
- $('#path').textContent=x?x.target+x.id+'.yml':'Back up your configs. Extract the pack at your server root, or copy individual files to the matching folder. Midas and Gaia require a Vault economy.';
- $('pre').textContent=x?x.code:'Actions Premium\nplugins/Actions/actions/\n/actions reload\n\nEcoMobs Premium\nplugins/EcoMobs/mobs/\n/ecomobs reload\n/ecomobs spawn blood_zombie';
- if(x)$('#save').href=x.path;modal.showModal();$('pre').scrollTop=0
-}
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('pre').textContent);$('#copy').textContent='Copied!'}catch{getSelection().selectAllChildren($('pre'));$('#copy').textContent=document.execCommand('copy')?'Copied!':'Press Ctrl+C'}}
-$('#close').onclick=()=>modal.close();$('#help').onclick=()=>openCard();search.oninput=render;render()
-</script></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse, preview, and download YAML configurations for Actions and EcoMobs on Minecraft Java 1.21.">
+  <meta name="theme-color" content="#101713">
+  <title>Sid’s Eco Configs | Minecraft Java 1.21</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf3ed;
+      --muted: #b0bdb3;
+      --surface: #161f1a;
+      --border: #34423a;
+      --accent: #b5eb8c;
+      background: #101713;
+      color: var(--ink);
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .spaced { justify-content: space-between; }
+    .topbar { border-bottom: 1px solid var(--border); }
+    .topbar .container { min-height: 66px; padding-block: 8px; }
+    .wordmark { font-weight: 750; letter-spacing: -.025em; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .wordmark, .topbar a { color: var(--ink); }
+    .wordmark { text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .hero {
+      padding-block: clamp(56px, 9vw, 112px);
+      background: radial-gradient(ellipse at 82% 5%, #2a442e, transparent 60%), #131c16;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow, .category {
+      margin: 0;
+      font: 600 .74rem/1.35 ui-monospace, Consolas, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(2.6rem, 7vw, 5.1rem);
+      line-height: 1;
+      letter-spacing: -.065em;
+    }
+    .hero p:not(.eyebrow) { max-width: 53ch; color: var(--muted); margin: 0 0 25px; }
+    button, .button, input {
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      padding: 9px 13px;
+    }
+    button, .button { display: inline-flex; align-items: center; font-weight: 650; cursor: pointer; text-decoration: none; }
+    button:hover, .button:hover { border-color: var(--accent); }
+    .primary { background: var(--accent); color: #172315; border-color: var(--accent); }
+    .primary:hover { background: #c8f4a9; }
+    .catalog { padding-block: 40px; }
+    h2, h3 { line-height: 1.2; letter-spacing: -.03em; }
+    h2 { margin: 0 0 16px; font-size: 1.75rem; }
+    h3 { margin: 12px 0 6px; font-size: 1.25rem; }
+    .toolbar { gap: 14px; }
+    input { flex: 1 1 230px; max-width: 360px; }
+    input::placeholder { color: var(--muted); }
+    #filters { gap: 6px; }
+    #filters button { background: transparent; }
+    #filters [aria-pressed="true"] { background: #263629; border-color: #5a795d; color: var(--accent); }
+    #total { color: var(--muted); font-size: .9rem; margin: 18px 0 12px; }
+    #cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+      gap: 14px;
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    article[data-group="Combat Mechanics"] .category { color: #f5be99; }
+    article[data-group="EcoMobs"] .category { color: #9ed9ef; }
+    article p { color: var(--muted); font-size: .95rem; flex: 1; margin: 0 0 18px; }
+    .card-actions { gap: 14px; font-size: .9rem; }
+    footer { border-top: 1px solid var(--border); padding-block: 22px; color: var(--muted); font-size: .9rem; }
+    dialog {
+      width: min(680px, calc(100% - 32px));
+      padding: clamp(16px, 4vw, 26px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    dialog::backdrop { background: #080c0ae0; }
+    dialog h2 { margin: 0; }
+    #path { color: var(--muted); overflow-wrap: anywhere; }
+    pre {
+      overflow: auto;
+      max-height: 45vh;
+      border-radius: 8px;
+      background: #0e1511;
+      color: #dce9dd;
+      padding: 15px;
+      font: .88rem/1.65 ui-monospace, Consolas, monospace;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 32px); }
+      .toolbar input { max-width: none; }
+      .toolbar, #filters { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row spaced">
+      <a class="wordmark" href="./">Sid’s Eco Configs</a>
+      <a href="https://github.com/sidhu316/eco-configs">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Minecraft Java 1.21 · Actions &amp; EcoMobs</p>
+        <h1 id="page-title">Sid’s Eco Configs</h1>
+        <p>Add custom blessings, combat mechanics, and mobs to your server. Preview individual YAML files or download the complete pack.</p>
+        <div class="row">
+          <a class="button primary" href="downloads/Sid-Eco.zip" download>Download server pack</a>
+          <button id="help">Installation guide</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Configuration catalog</h2>
+      <div class="toolbar row spaced">
+        <div class="row" id="filters" role="group" aria-label="Configuration category"></div>
+        <input id="search" type="search" placeholder="Search configurations" aria-label="Search configurations">
+      </div>
+      <p id="total" role="status"></p>
+      <noscript>Enable JavaScript to browse the catalog. You can still download the server pack above.</noscript>
+      <div id="cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container row spaced">
+      <span>Created by Sid</span>
+      <a href="https://github.com/sidhu316/eco-configs/issues">Report an issue ↗</a>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="preview-title">
+    <div class="row spaced">
+      <h2 id="preview-title"></h2>
+      <button id="close" autofocus>Close</button>
+    </div>
+    <p id="path"></p>
+    <pre tabindex="0" aria-label="Preview content"></pre>
+    <div class="row" id="tools">
+      <button id="copy">Copy YAML</button>
+      <a class="button" id="save" download>Download YAML</a>
+      <span id="copy-status" role="status"></span>
+    </div>
+  </dialog>
+
+  <template id="card">
+    <article>
+      <span class="category"></span>
+      <h3></h3>
+      <p></p>
+      <div class="row card-actions">
+        <button>Preview YAML</button>
+        <a download>Download</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="catalog.js"></script>
+  <script>
+    const get = selector => document.querySelector(selector);
+    const dialog = get('dialog');
+    const preview = get('pre');
+    const search = get('#search');
+    const filters = get('#filters');
+    const cards = get('#cards');
+    const cardTemplate = get('#card');
+    let selectedGroup = 'All';
+
+    for (const group of ['All', ...new Set(configs.map(config => config.group))]) {
+      const button = document.createElement('button');
+      button.textContent = group;
+      button.addEventListener('click', () => {
+        selectedGroup = group;
+        render();
+      });
+      filters.append(button);
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const visible = configs.filter(config =>
+        (selectedGroup === 'All' || config.group === selectedGroup) &&
+        [config.name, config.id, config.info, config.group].join(' ').toLowerCase().includes(query)
+      );
+
+      for (const button of filters.children) {
+        button.setAttribute('aria-pressed', String(button.textContent === selectedGroup));
+      }
+      get('#total').textContent = visible.length
+        ? visible.length + ' of ' + configs.length + ' configurations'
+        : 'No matching configurations. Try another search or category.';
+
+      const items = visible.map(config => {
+        const card = cardTemplate.content.firstElementChild.cloneNode(true);
+        card.dataset.group = config.group;
+        card.querySelector('.category').textContent = config.group;
+        card.querySelector('h3').textContent = config.name;
+        card.querySelector('p').textContent = config.info;
+
+        const button = card.querySelector('button');
+        button.setAttribute('aria-label', 'Preview YAML for ' + config.name);
+        button.addEventListener('click', () => openPreview(config));
+
+        const download = card.querySelector('a');
+        download.href = config.path;
+        download.setAttribute('aria-label', 'Download YAML for ' + config.name);
+        return card;
+      });
+      cards.replaceChildren(...items);
+    }
+
+    function openPreview(config) {
+      get('#tools').hidden = !config;
+      get('#copy-status').textContent = '';
+      get('#preview-title').textContent = config ? config.name : 'Installation guide';
+      get('#path').textContent = config
+        ? config.target + config.id + '.yml'
+        : 'Back up your configurations. Extract the pack at your server root, or copy individual files to the matching folder. Midas and Gaia require a Vault economy.';
+      preview.textContent = config ? config.code : [
+        'Actions Premium', 'plugins/Actions/actions/', '/actions reload', '',
+        'EcoMobs Premium', 'plugins/EcoMobs/mobs/', '/ecomobs reload', '/ecomobs spawn blood_zombie'
+      ].join('\n');
+      if (config) get('#save').href = config.path;
+      dialog.showModal();
+      preview.scrollTop = 0;
+    }
+
+    get('#copy').addEventListener('click', async () => {
+      const status = get('#copy-status');
+      try {
+        await navigator.clipboard.writeText(preview.textContent);
+        status.textContent = 'Copied YAML.';
+      } catch {
+        window.getSelection().selectAllChildren(preview);
+        status.textContent = 'YAML selected. Press Ctrl+C or Command+C to copy.';
+      }
+    });
+    get('#help').addEventListener('click', () => openPreview());
+    get('#close').addEventListener('click', () => dialog.close());
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
