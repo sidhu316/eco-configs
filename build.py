@@ -2,25 +2,25 @@ from pathlib import Path
 import json, zipfile
 base=Path(__file__).resolve().parent
 notes={
-'midas':'Mine natural ores for a chance to earn $10–$50. Requires a Vault economy.',
-'gaia':'Harvest mature crops for bonus produce and $5–$25. Requires a Vault economy.',
-'poseidon':'Reel in bonus treasure, from a nautilus shell to a Heart of the Sea.',
-'phoenix':'At two hearts or less, a hit can trigger healing and fire resistance.',
-'thor':'Call down lightning and add six damage to a melee hit against a mob.',
-'hades':'Recover up to two hearts when you defeat a mob.',
-'nyx':'Gain ten seconds of invisibility from a nighttime mob kill.',
-'apollo':'Defeat undead mobs for a chance to restore three hearts.',
-'hermes':'Avoid fall damage and gain Speed II for five seconds.',
-'bloodlust':'Chain mob kills within 15 seconds for up to 30% extra damage.',
-'combo':'Land consecutive melee hits for up to 25% extra damage.',
-'execution':'Deal 50% extra damage to mobs below 15% health.',
-'last_stand':'Gain resistance and regeneration below 20% health.',
-'perfect_dodge':'Start sneaking just before impact for a chance to avoid a hit.',
-'blood_zombie':'A 40 HP zombie that heals when it hits a player. Manual spawn only.',
-'dune_warden':'A 48 HP husk that slows players for three seconds on hit. Manual spawn only.',
-'runebound_ravager':'A 160 HP arena boss with heavy melee hits, Weakness on hit, and 35% projectile damage reduction.',
-'copperback':'Levels up from mining natural copper ore and can reward bonus copper ingots.',
-'moonmoth':'Levels up from bow hits on specific mobs at night and boosts arrow damage.'}
+'midas':"Mine natural ore for a 3% chance to earn $10–$50. Payouts have a 30-second cooldown and require Vault and an economy provider.",
+'gaia':"Harvest a mature crop for a 5% chance to earn bonus produce and $5–$25. Requires Vault and an economy provider.",
+'poseidon':"Catch a fish for a 1% chance to reel in bonus treasure, including a nautilus shell or Heart of the Sea. The effect has a 30-second cooldown.",
+'phoenix':"Taking a hit at two hearts or less has a 5% chance to heal you and grant fire resistance. The rescue has a five-minute cooldown.",
+'thor':"Melee hits against mobs have a 2% chance to call down lightning and add six damage. The effect has a 15-second cooldown.",
+'hades':"Defeat a mob for a 4% chance to recover two hearts. The heal has a 15-second cooldown.",
+'nyx':"Defeat a mob at night for a 3% chance to become invisible for ten seconds. The effect has a 30-second cooldown.",
+'apollo':"Defeat an undead mob for a 5% chance to recover three hearts. The heal has a 20-second cooldown.",
+'hermes':"Taking fall damage has a 10% chance to cancel the damage and grant Speed II for five seconds. The effect has a 30-second cooldown.",
+'bloodlust':"Defeat mobs within 15 seconds of each other to build a kill streak. Each stack adds 5% damage, up to 30%.",
+'combo':"Land consecutive melee hits to build a combo. Each hit after the first adds 5% damage, up to 25%.",
+'execution':"Melee, bow, and trident attacks deal 50% more damage when the target mob is below 15% health.",
+'last_stand':"Taking a hit below 20% health grants brief Resistance and Regeneration. The ability has a 90-second cooldown.",
+'perfect_dodge':"Start sneaking just before impact for a 40% chance to avoid a hit. A successful dodge has an eight-second cooldown.",
+'blood_zombie':"A manual-spawn zombie with 40 HP and a red boss bar. It heals itself on hits and can drop redstone.",
+'dune_warden':"A manual-spawn husk with 48 HP and a yellow boss bar. Its hits slow players for three seconds.",
+'runebound_ravager':"A manual-spawn arena boss with 160 HP and a purple boss bar. It applies Weakness for four seconds, takes 35% less projectile damage, and can drop a diamond.",
+'copperback':"This craftable mining pet levels up from natural copper ore. Its bonus ingot chance rises with level, and level 20 awards four copper blocks.",
+'moonmoth':"This craftable archery pet levels up from bow hits on phantoms, skeletons, strays, and bogged at night. It increases arrow damage against those mobs by 1% per level."}
 rows=[]
 (base/'downloads').mkdir(exist_ok=True)
 with zipfile.ZipFile(base/'downloads/Sid-Eco.zip','w',zipfile.ZIP_DEFLATED) as z:
