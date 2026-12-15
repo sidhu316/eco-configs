@@ -1,9 +1,41 @@
 # Thunder Creeper | EcoMobs
-# Shoot the exposed core or retreat before the blast. A player kill salvages a lightning rod.
+# Break the storm shell with three player hits, then destroy the exposed core before detonation.
 
-mob: "creeper health:28 follow-range:24"
-display-name: "&b&lThunder Creeper &8| &f%health%/%max_health% ♥"
+mob: "creeper health:32 follow-range:24"
+display-name: "&b&lThunder Creeper &8| &fPhase %stage%/%max_stages%"
 lifespan: 300
+
+# Stage 1 counts hits equally. Stage 2 uses a damage pool.
+damage-stages:
+  1:
+    mode: hits
+    required-hits: 3
+    player-only: true
+  2:
+    mode: health
+    health: 32
+    start-effects:
+      # Tell the player who broke the shell that the ranged weak point is open.
+      - id: send_message
+        args:
+          action_bar: true
+          message: "&b&lCORE EXPOSED &8| &fProjectiles deal 50% more damage"
+      - id: spawn_particle
+        args:
+          particle: electric_spark
+          amount: 40
+      - id: play_sound
+        args:
+          sound: BLOCK_AMETHYST_BLOCK_BREAK
+          volume: 1
+          pitch: 0.8
+
+boss-bar:
+  enabled: true
+  color: blue
+  style: progress
+  radius: 24
+
 
 effects:
   # A blast that hits a player discharges the core. The lightning is visual.
@@ -43,7 +75,7 @@ effects:
         message: "&b&lCORE DISARMED &8| &fLightning rod salvaged"
 
 defence:
-  # Ranged attacks exploit the exposed core.
+  # The shell counts hits. This modifier affects damage to the exposed core.
   damage-modifiers:
     projectile: 1.5
 
