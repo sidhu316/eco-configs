@@ -16,13 +16,16 @@ notes={
 'execution':'Deal 50% extra damage to mobs below 15% health.',
 'last_stand':'Gain resistance and regeneration below 20% health.',
 'perfect_dodge':'Start sneaking just before impact for a chance to avoid a hit.',
-'blood_zombie':'A 40 HP zombie that heals when it hits a player. Manual spawn only.'}
+'blood_zombie':'A 40 HP zombie that heals when it hits a player. Manual spawn only.',
+'copperback':'Levels up from mining natural copper ore and can reward bonus copper ingots.',
+'moonmoth':'Levels up from bow hits on specific mobs at night and boosts arrow damage.'}
 rows=[]
 (base/'downloads').mkdir(exist_ok=True)
 with zipfile.ZipFile(base/'downloads/Sid-Eco.zip','w',zipfile.ZIP_DEFLATED) as z:
- for folder,group in [('Actions/Ancient-Blessings','Ancient Blessings'),('Actions/Combat-Mechanics','Combat Mechanics'),('EcoMobs','EcoMobs')]:
-  for f in sorted((base/folder).glob('*.yml')):
-   target='EcoMobs/mobs/' if group=='EcoMobs' else 'Actions/actions/'
+ for folder,group in [('Actions/Ancient-Blessings','Ancient Blessings'),('Actions/Combat-Mechanics','Combat Mechanics'),('EcoMobs','EcoMobs'),('pets','EcoPets')]:
+  target={'EcoMobs':'EcoMobs/mobs/','EcoPets':'EcoPets/pets/'}.get(group,'Actions/actions/')
+  paths=[base/folder/name for name in ('copperback.yml','moonmoth.yml')] if group=='EcoPets' else sorted((base/folder).glob('*.yml'))
+  for f in paths:
    z.write(f,'plugins/'+target+f.name)
    rows.append(dict(id=f.stem,name=f.stem.replace('_',' ').title(),group=group,path=f.relative_to(base).as_posix(),target='plugins/'+target,info=notes.get(f.stem,''),code=f.read_text(encoding='utf8')))
 (base/'catalog.js').write_text('const configs = '+json.dumps(rows,indent=2)+';\n',encoding='utf8')

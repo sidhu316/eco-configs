@@ -1,0 +1,95 @@
+spawn-egg:
+  item: blaze_spawn_egg unbreaking:1 hide_enchants
+  lore:
+  - ''
+  - '&8&oPlace on the ground to'
+  - '&8&ounlock the &r&6Copperback&8&o pet!'
+  recipe:
+  - copper_ingot
+  - copper_ingot
+  - copper_ingot
+  - copper_ingot
+  - compass
+  - copper_ingot
+  - copper_ingot
+  - copper_ingot
+  - copper_ingot
+  recipe-permission: ecopets.craft.copperback
+  craftable: true
+  enabled: true
+  name: '&6Copperback&f Pet Spawn Egg'
+xp-gain-methods:
+- value: 2
+  id: mine_block
+  conditions: []
+  filters:
+    blocks:
+    - copper_ore
+    - deepslate_copper_ore
+    player_placed: false
+icon: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmIyYzk2YjY5NjFmZjViNTMwNzUxMTZhYTk0MzMxYzQ3MTg1MWRlNTAwOGJhMDU5NGMzODdiNDZhNDI5ZWJjNCJ9fX0=
+description: '&8&oLevel up by mining natural copper ore'
+effects-description:
+  '1':
+  - '&8» &8Gives a &a%salvage_chance%% &8chance to find'
+  - '   &8a bonus ingot when mining natural copper ore.'
+level-commands: []
+level-up-messages:
+  '1':
+  - '&8» &8Gives a &a%salvage_chance%% &8chance to find'
+  - '   &8a bonus ingot when mining natural copper ore.'
+  '20':
+  - '&8» &8Pocket Foundry has reached &a24%&8.'
+  - '&8» &8Master Prospector reward: &e4 copper blocks&8.'
+level-placeholders:
+- id: salvage_chance
+  value: '4 + %level%'
+level-xp-requirements:
+- 28
+- 36
+- 44
+- 52
+- 60
+- 68
+- 76
+- 84
+- 92
+- 100
+- 108
+- 116
+- 124
+- 132
+- 140
+- 148
+- 156
+- 164
+- 172
+rewards-description:
+  '1':
+  - '&8» &8Gives a &a%salvage_chance%% &8chance to find'
+  - '   &8a bonus ingot when mining natural copper ore.'
+  '20':
+  - '&8» &8Master Prospector reward: &e4 copper blocks&8.'
+level-up-effects:
+- args:
+    items:
+    - copper_block 4
+    require: '%level% = 20'
+  id: give_item
+effects:
+- args:
+    chance: '4 + %level%'
+    items:
+    - copper_ingot
+  id: give_item
+  triggers:
+  - mine_block
+  filters:
+    blocks:
+    - copper_ore
+    - deepslate_copper_ore
+    player_placed: false
+name: '&6Copperback'
+conditions: []
+# Head texture: https://minecraft-heads.com/custom-heads/head/48057-copper-golem
+entity-texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmIyYzk2YjY5NjFmZjViNTMwNzUxMTZhYTk0MzMxYzQ3MTg1MWRlNTAwOGJhMDU5NGMzODdiNDZhNDI5ZWJjNCJ9fX0=

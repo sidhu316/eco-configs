@@ -1,6 +1,6 @@
 # Sid’s Eco Configs
 
-A collection of 15 YAML configurations for Minecraft Java 1.21.x servers using Actions and EcoMobs.
+A collection of 17 YAML configurations for Minecraft Java 1.21.x servers using Actions, EcoMobs, and EcoPets.
 
 **[Browse the live catalog](https://sidhu316.github.io/eco-configs/)** · **[Download the server pack](https://sidhu316.github.io/eco-configs/downloads/Sid-Eco.zip)**
 
@@ -8,9 +8,10 @@ A collection of 15 YAML configurations for Minecraft Java 1.21.x servers using A
 | --- | --- |
 | [Actions](Actions/) | 14 YAML configurations for gathering, combat, and movement |
 | [EcoMobs](EcoMobs/) | Blood Zombie, a manually spawned 40 HP zombie that heals when it hits a player |
+| [EcoPets](pets/) | Copperback, a mining pet, and Moonmoth, a nighttime archery pet |
 
 ## Install
-Back up existing files. Extract downloads/Sid-Eco.zip at the server root or copy individual YAML files into plugins/Actions/actions/ or plugins/EcoMobs/mobs/. Use compatible Minecraft Java 1.21.x builds of eco, libreforge and the corresponding premium plugins. Midas and Gaia also need Vault and an economy provider.
+Back up existing files. Extract downloads/Sid-Eco.zip at the server root or copy individual YAML files into `plugins/Actions/actions/`, `plugins/EcoMobs/mobs/`, or `plugins/EcoPets/pets/`. Use compatible Minecraft Java 1.21.x builds of eco, libreforge and the corresponding plugins. Midas and Gaia also need Vault and an economy provider.
 
 Run /actions reload and /ecomobs reload for the plugins you use. Test Blood Zombie with /ecomobs spawn blood_zombie in a clear area. For chance-based actions, temporarily set chance to 100 on a test server, reload, trigger the event and restore the original value. Combat bonuses can stack and action bars can overwrite one another. Test balance before deploying.
 

@@ -1,5 +1,7 @@
 /Eco-Handover/
-/pets/
+/pets/*
+!/pets/copperback.yml
+!/pets/moonmoth.yml
 /.env
 /.env.*
 /__pycache__/

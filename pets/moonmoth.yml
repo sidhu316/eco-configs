@@ -1,0 +1,87 @@
+spawn-egg:
+  item: phantom_spawn_egg unbreaking:1 hide_enchants
+  lore:
+  - ''
+  - '&8&oPlace on the ground to'
+  - '&8&ounlock the &r&bMoonmoth&8&o pet!'
+  recipe:
+  - string
+  - amethyst_shard
+  - string
+  - glow_ink_sac
+  - phantom_membrane
+  - glow_ink_sac
+  - string
+  - amethyst_shard
+  - string
+  recipe-permission: ecopets.craft.moonmoth
+  craftable: true
+  enabled: true
+  name: '&bMoonmoth&f Pet Spawn Egg'
+xp-gain-methods:
+- id: bow_attack
+  value: 2
+  conditions:
+  - id: is_night
+  filters:
+    entities:
+    - phantom
+    - skeleton
+    - stray
+    - bogged
+icon: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM0Njc1ZWE2MzdlMjUzNjY3NDNhNTNkMTkxYjAwNTA1MWI1MTcxM2MzZTBlZTdlNTM3YjljYjUyZTFiOWRkIn19fQ==
+description: '&8&oLevel up by landing arrows on night-hunting mobs after dark.'
+effects-description:
+  '1':
+  - '&8» &bMoonshot &7grants &a+%moonshot_bonus%% &7arrow damage'
+  - '&7   against phantoms, skeletons, strays, and bogged at night.'
+level-commands: []
+level-up-messages:
+  '1':
+  - '&8» &bMoonshot &7grants &a+%moonshot_bonus%% &7arrow damage'
+  - '&7   against phantoms, skeletons, strays, and bogged at night.'
+level-placeholders:
+- id: moonshot_bonus
+  value: '%level%'
+level-xp-requirements:
+- 20
+- 26
+- 32
+- 38
+- 44
+- 50
+- 56
+- 62
+- 68
+- 74
+- 80
+- 86
+- 92
+- 98
+- 104
+- 110
+- 116
+- 122
+- 128
+rewards-description:
+  '1':
+  - '&8» &bMoonshot &7grants &a+%moonshot_bonus%% &7arrow damage'
+  - '&7   against phantoms, skeletons, strays, and bogged at night.'
+effects:
+- args:
+    multiplier: '1 + %level% * 0.01'
+  id: damage_multiplier
+  triggers:
+  - bow_attack
+  conditions:
+  - id: is_night
+  filters:
+    entities:
+    - phantom
+    - skeleton
+    - stray
+    - bogged
+name: '&bMoonmoth'
+conditions: []
+# Head texture: https://minecraft-heads.com/custom-heads/head/116621-moth
+entity-texture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM0Njc1ZWE2MzdlMjUzNjY3NDNhNTNkMTkxYjAwNTA1MWI1MTcxM2MzZTBlZTdlNTM3YjljYjUyZTFiOWRkIn19fQ==
