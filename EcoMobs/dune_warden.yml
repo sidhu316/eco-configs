@@ -1,0 +1,46 @@
+mob: "husk health:48 attack-damage:6 follow-range:24"
+display-name: "&6&lDune Warden &8| &e%health%/%max_health% ♥"
+lifespan: 300
+
+equipment:
+  chest: chainmail_chestplate
+
+effects:
+  damage-player:
+    - id: potion_effect
+      args:
+        effect: slowness
+        level: 1
+        duration: 60 # Three seconds
+        apply_to_player: true
+        particles: true
+        icon: true
+
+defence:
+  can-mount: false
+
+drops:
+  experience: 16
+  items:
+    - chance: 100
+      items:
+        - sandstone
+    - chance: 15
+      items:
+        - gold_ingot
+
+boss-bar:
+  enabled: true
+  color: yellow
+  style: progress
+  radius: 24
+
+spawn:
+  totem:
+    enabled: false
+  egg:
+    enabled: false
+  scheduled:
+    enabled: false
+
+conditions: []

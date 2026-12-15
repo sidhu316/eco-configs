@@ -135,6 +135,15 @@ const configs = [
     "code": "\nmob: \"zombie health:40 attack-damage:5 follow-range:24\"\ndisplay-name: \"&4&lBlood Zombie &8| &c%health%/%max_health% \u2665\"\nlifespan: 300 # Seconds\n\nequipment:\n  head: leather_helmet\n  chest: leather_chestplate\n\ncustom-ai:\n  clear: false\n  target-goals: []\n  entity-goals: []\n\neffects:\n  damage-player:\n    - id: potion_effect\n      args:\n        effect: instant_damage\n        level: 1\n        duration: 1 # One tick\n        apply_to_player: false\n        particles: false\n        icon: false\n\n    - id: spawn_particle\n      args:\n        particle: \"dust:bc102a:2\"\n        amount: 14\n\n    - id: play_sound\n      args:\n        sound: ENTITY_PHANTOM_BITE\n        volume: 0.65\n        pitch: 0.85\n\ndefence:\n  can-mount: false\n\ndrops:\n  experience: 12\n  items:\n    - chance: 100\n      items:\n        - rotten_flesh\n    - chance: 15\n      items:\n        - redstone\n\nboss-bar:\n  enabled: true\n  color: red\n  style: progress\n  radius: 24\n\nspawn:\n  totem:\n    enabled: false\n  egg:\n    enabled: false\n  scheduled:\n    enabled: false\n\nconditions: []\n"
   },
   {
+    "id": "dune_warden",
+    "name": "Dune Warden",
+    "group": "EcoMobs",
+    "path": "EcoMobs/dune_warden.yml",
+    "target": "plugins/EcoMobs/mobs/",
+    "info": "A 48 HP husk that slows players for three seconds on hit. Manual spawn only.",
+    "code": "mob: \"husk health:48 attack-damage:6 follow-range:24\"\ndisplay-name: \"&6&lDune Warden &8| &e%health%/%max_health% \u2665\"\nlifespan: 300\n\nequipment:\n  chest: chainmail_chestplate\n\neffects:\n  damage-player:\n    - id: potion_effect\n      args:\n        effect: slowness\n        level: 1\n        duration: 60 # Three seconds\n        apply_to_player: true\n        particles: true\n        icon: true\n\ndefence:\n  can-mount: false\n\ndrops:\n  experience: 16\n  items:\n    - chance: 100\n      items:\n        - sandstone\n    - chance: 15\n      items:\n        - gold_ingot\n\nboss-bar:\n  enabled: true\n  color: yellow\n  style: progress\n  radius: 24\n\nspawn:\n  totem:\n    enabled: false\n  egg:\n    enabled: false\n  scheduled:\n    enabled: false\n\nconditions: []\n"
+  },
+  {
     "id": "copperback",
     "name": "Copperback",
     "group": "EcoPets",
