@@ -1,0 +1,77 @@
+# Actions Premium | Blessing of Gaia
+enabled: true
+
+effects:
+  - triggers:
+      - mine_block
+    filters:
+      fully_grown: true
+      blocks:
+        - wheat
+        - carrots
+        - potatoes
+        - beetroots
+        - nether_wart
+        - cocoa
+    args:
+      chance: 5
+      cooldown: 20
+      send_cooldown_message: false
+    effects:
+      - id: give_money
+        args:
+          amount: "5 + floor(rand(21))"
+      - id: drop_item
+        filters:
+          blocks:
+            - wheat
+        args:
+          item: wheat
+      - id: drop_item
+        filters:
+          blocks:
+            - carrots
+        args:
+          item: carrot
+      - id: drop_item
+        filters:
+          blocks:
+            - potatoes
+        args:
+          item: potato
+      - id: drop_item
+        filters:
+          blocks:
+            - beetroots
+        args:
+          item: beetroot
+      - id: drop_item
+        filters:
+          blocks:
+            - nether_wart
+        args:
+          item: nether_wart
+      - id: drop_item
+        filters:
+          blocks:
+            - cocoa
+        args:
+          item: cocoa_beans
+      - id: send_message
+        args:
+          message: "&a&l✦ GAIA &8» &fExtra harvest &a+ &6coin bonus!"
+          action_bar: true
+      - id: spawn_particle
+        args:
+          particle: happy_villager
+          amount: 18
+      - id: play_sound
+        args:
+          sound: ITEM_BONE_MEAL_USE
+          pitch: 1.25
+          volume: 0.8
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL

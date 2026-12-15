@@ -1,0 +1,47 @@
+# Ancient Blessings | Phoenix
+# Checks health BEFORE the hit. 4 health points = 2 hearts.
+enabled: true
+
+effects:
+  - triggers:
+      - take_damage
+      - take_entity_damage
+    conditions:
+      - id: below_health
+        args:
+          health: 4
+    args:
+      chance: 5
+      cooldown: 300
+      send_cooldown_message: false
+    effects:
+      - id: cancel_event
+      - id: give_health
+        args:
+          amount: 8
+      - id: potion_effect
+        args:
+          effect: regeneration
+          level: 2
+          duration: 100
+          apply_to_player: true
+      - id: potion_effect
+        args:
+          effect: fire_resistance
+          level: 1
+          duration: 300
+          apply_to_player: true
+      - id: play_sound
+        args:
+          sound: ITEM_TOTEM_USE
+          pitch: 1.2
+          volume: 0.8
+      - id: send_message
+        args:
+          message: "&6&l✦ PHOENIX &8» &eYou rise from the ashes!"
+          action_bar: true
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL

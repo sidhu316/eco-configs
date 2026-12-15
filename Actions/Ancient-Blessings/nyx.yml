@@ -1,0 +1,42 @@
+# Ancient Blessings | Nyx
+enabled: true
+
+effects:
+  - triggers:
+      - kill
+    filters:
+      not_entities:
+        - player
+        - armor_stand
+    args:
+      chance: 3
+      cooldown: 30
+      send_cooldown_message: false
+    effects:
+      - id: potion_effect
+        args:
+          effect: invisibility
+          level: 1
+          duration: 200
+          apply_to_player: true
+          particles: false
+          icon: true
+      - id: spawn_particle
+        args:
+          particle: portal
+          amount: 24
+      - id: play_sound
+        args:
+          sound: ENTITY_ENDERMAN_TELEPORT
+          pitch: 0.8
+          volume: 0.5
+      - id: send_message
+        args:
+          message: "&5&l☽ NYX &8» &dYou fade into the night for 10 seconds."
+          action_bar: true
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL
+  - id: is_night

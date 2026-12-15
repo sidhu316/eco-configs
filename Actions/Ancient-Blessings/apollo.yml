@@ -1,0 +1,48 @@
+# Ancient Blessings | Apollo
+enabled: true
+
+effects:
+  - triggers:
+      - kill
+    filters:
+      entities:
+        - zombie
+        - zombie_villager
+        - husk
+        - drowned
+        - zombified_piglin
+        - zoglin
+        - skeleton
+        - stray
+        - bogged
+        - wither_skeleton
+        - phantom
+        - wither
+        - skeleton_horse
+        - zombie_horse
+    args:
+      chance: 5
+      cooldown: 20
+      send_cooldown_message: false
+    effects:
+      - id: give_health
+        args:
+          amount: 6
+      - id: spawn_particle
+        args:
+          particle: wax_on
+          amount: 24
+      - id: play_sound
+        args:
+          sound: BLOCK_AMETHYST_BLOCK_CHIME
+          pitch: 1.4
+          volume: 0.9
+      - id: send_message
+        args:
+          message: "&6&l☀ APOLLO &8» &eSunlight restores your health!"
+          action_bar: true
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL

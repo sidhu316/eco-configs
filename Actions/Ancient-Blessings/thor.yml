@@ -1,0 +1,35 @@
+# Ancient Blessings | Thor
+enabled: true
+
+effects:
+  - triggers:
+      - melee_attack
+    filters:
+      not_entities:
+        - player
+        - armor_stand
+    args:
+      chance: 2
+      cooldown: 15
+      send_cooldown_message: false
+    effects:
+      # Visual lightning only. Add damage to the original hit.
+      - id: smite
+        args:
+          damage: 0
+      - id: add_damage
+        args:
+          damage: 6
+      - id: spawn_particle
+        args:
+          particle: electric_spark
+          amount: 25
+      - id: send_message
+        args:
+          message: "&e&l⚡ THOR &8» &bThunder surges through your strike!"
+          action_bar: true
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL

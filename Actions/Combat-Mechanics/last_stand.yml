@@ -1,0 +1,45 @@
+# Last Stand | Survival | Check every 5 ticks
+enabled: true
+
+effects:
+  - triggers: [static_5]
+    conditions:
+      - id: is_alive
+      - id: below_health_percent
+        args:
+          # The comparison is inclusive. Keep the threshold below 20%.
+          percent: 19.9999
+    args:
+      cooldown: 90
+      send_cooldown_message: false
+    effects:
+      - id: potion_effect
+        args:
+          effect: resistance
+          level: 2
+          duration: 120
+          apply_to_player: true
+      - id: potion_effect
+        args:
+          effect: regeneration
+          level: 2
+          duration: 100
+          apply_to_player: true
+      - id: spawn_particle
+        args:
+          particle: "dust:ff3030:2"
+          amount: 18
+      - id: play_sound
+        args:
+          sound: ITEM_SHIELD_BLOCK
+          pitch: 0.9
+          volume: 0.8
+      - id: send_message
+        args:
+          action_bar: true
+          message: "&c&lLAST STAND &8┃ &fResistance II &7+ &aRegeneration II"
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL

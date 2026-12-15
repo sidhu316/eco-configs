@@ -1,0 +1,86 @@
+# Combo | The first hit starts the chain. Each follow-up adds 5%.
+enabled: true
+effects:
+  - triggers: [melee_attack]
+    filters:
+      not_entities: [player, armor_stand]
+    conditions:
+      - id: in_gamemode
+        args:
+          gamemode: SURVIVAL
+    effects:
+      - id: set_points
+        args:
+          type: combo_hits
+          amount: "min(6, %libreforge_points_combo_hits% + 1)"
+      - id: set_points
+        args:
+          type: combo_window
+          amount: 15
+      - id: set_points
+        args:
+          type: combo_bonus
+          amount: "5 * (%libreforge_points_combo_hits% - 1)"
+      - id: damage_multiplier
+        args:
+          multiplier: "1 + %libreforge_points_combo_bonus% / 100"
+      - id: send_message
+        args:
+          action_bar: true
+          message: "&6&lCOMBO &8┃ &f%libreforge_points_combo_hits%/6 &8┃ &e+%libreforge_points_combo_bonus%% damage"
+      - id: play_sound
+        args:
+          sound: BLOCK_NOTE_BLOCK_PLING
+          volume: 0.35
+          pitch: "0.6 + 0.2 * %libreforge_points_combo_hits%"
+      - id: spawn_particle
+        args:
+          particle: crit
+          amount: 8
+
+  # 15 intervals of 4 ticks each, approximately 3 seconds.
+  - triggers: [static_4]
+    conditions:
+      - id: above_points
+        args:
+          type: combo_window
+          amount: 1
+    effects:
+      - id: set_points
+        conditions:
+          - id: points_equal
+            args:
+              type: combo_window
+              amount: 1
+        args:
+          type: combo_hits
+          amount: 0
+      - id: set_points
+        conditions:
+          - id: points_equal
+            args:
+              type: combo_window
+              amount: 1
+        args:
+          type: combo_bonus
+          amount: 0
+      - id: set_points
+        args:
+          type: combo_window
+          amount: "%libreforge_points_combo_window% - 1"
+
+  - triggers: [death, join]
+    effects:
+      - id: set_points
+        args:
+          type: combo_hits
+          amount: 0
+      - id: set_points
+        args:
+          type: combo_bonus
+          amount: 0
+      - id: set_points
+        args:
+          type: combo_window
+          amount: 0
+conditions: []

@@ -1,0 +1,36 @@
+# Ancient Blessings | Hermes
+enabled: true
+
+effects:
+  - triggers:
+      - fall_damage
+    args:
+      chance: 10
+      cooldown: 30
+      send_cooldown_message: false
+    effects:
+      - id: cancel_event
+      - id: potion_effect
+        args:
+          effect: speed
+          level: 2
+          duration: 100
+          apply_to_player: true
+      - id: spawn_particle
+        args:
+          particle: cloud
+          amount: 12
+      - id: play_sound
+        args:
+          sound: ENTITY_BAT_TAKEOFF
+          pitch: 1.4
+          volume: 0.7
+      - id: send_message
+        args:
+          message: "&b&l✦ HERMES &8» &fA gust breaks your fall! &bSpeed II &7(5s)"
+          action_bar: true
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL

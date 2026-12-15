@@ -1,0 +1,113 @@
+# Bloodlust | Actions Premium
+# Private per-player counters. One timer, refreshed even at maximum streak.
+enabled: true
+effects:
+  - triggers:
+      - kill
+    conditions:
+      - id: in_gamemode
+        args:
+          gamemode: SURVIVAL
+    filters:
+      not_entities: [player, armor_stand]
+    effects:
+      - id: set_points
+        args:
+          type: bl_streak
+          amount: "min(6, %libreforge_points_bl_streak% + 1)"
+      - id: set_points
+        args:
+          type: bl_bonus
+          amount: "5 * %libreforge_points_bl_streak%"
+      - id: set_points
+        args:
+          type: bl_time
+          amount: 15
+      - id: spawn_particle
+        args:
+          particle: "dust:cc1122:2"
+          amount: 20
+      - id: play_sound
+        args:
+          sound: ENTITY_PLAYER_ATTACK_STRONG
+          volume: 0.7
+          pitch: "0.7 + 0.15 * %libreforge_points_bl_streak%"
+      - id: send_message
+        args:
+          action_bar: true
+          message: "&4&lBLOODLUST &8┃ &fStreak %libreforge_points_bl_streak% &8┃ &c+%libreforge_points_bl_bonus%% Damage &8┃ &e15s"
+
+  - id: damage_multiplier
+    triggers: [melee_attack, bow_attack, trident_attack]
+    conditions:
+      - id: in_gamemode
+        args:
+          gamemode: SURVIVAL
+      - id: above_points
+        args:
+          type: bl_time
+          amount: 1
+    filters:
+      not_entities: [player, armor_stand]
+    args:
+      multiplier: "1 + %libreforge_points_bl_bonus% / 100"
+
+  # The timer keeps running even if the player switches game modes.
+  - triggers: [static_20]
+    conditions:
+      - id: above_points
+        args:
+          type: bl_time
+          amount: 1
+    effects:
+      - id: set_points
+        args:
+          type: bl_time
+          amount: "max(0, %libreforge_points_bl_time% - 1)"
+      - id: send_message
+        conditions:
+          - id: above_points
+            args:
+              type: bl_time
+              amount: 1
+          - id: in_gamemode
+            args:
+              gamemode: SURVIVAL
+        args:
+          action_bar: true
+          message: "&4&lBLOODLUST &8┃ &fStreak %libreforge_points_bl_streak% &8┃ &c+%libreforge_points_bl_bonus%% Damage &8┃ &e%libreforge_points_bl_time%s"
+      - id: set_points
+        conditions:
+          - id: points_equal
+            args:
+              type: bl_time
+              amount: 0
+        args:
+          type: bl_streak
+          amount: 0
+      - id: set_points
+        conditions:
+          - id: points_equal
+            args:
+              type: bl_time
+              amount: 0
+        args:
+          type: bl_bonus
+          amount: 0
+
+  # Clear saved counters on reconnect and death.
+  - triggers: [death, join]
+    effects:
+      - id: set_points
+        args:
+          type: bl_time
+          amount: 0
+      - id: set_points
+        args:
+          type: bl_streak
+          amount: 0
+      - id: set_points
+        args:
+          type: bl_bonus
+          amount: 0
+conditions: []

@@ -1,0 +1,60 @@
+# Perfect Dodge | Actions Premium
+enabled: true
+
+effects:
+  # A toggle fires on press and release. Only a crouching player can dodge.
+  - id: set_points
+    triggers: [toggle_sneak]
+    args:
+      type: pd_ticks
+      amount: 10
+
+  # One countdown per player, so rapid taps cannot leave old timers behind.
+  - id: set_points
+    triggers: [static_1]
+    conditions:
+      - id: above_points
+        args:
+          type: pd_ticks
+          amount: 1
+    args:
+      type: pd_ticks
+      amount: "max(0, %libreforge_points_pd_ticks% - 1)"
+
+  - triggers: [take_entity_damage]
+    conditions:
+      - id: in_gamemode
+        args:
+          gamemode: SURVIVAL
+      - id: is_sneaking
+      - id: above_points
+        args:
+          type: pd_ticks
+          amount: 1
+    args:
+      chance: 40
+      cooldown: 8
+      send_cooldown_message: false
+    effects:
+      - id: cancel_event
+      - id: set_points
+        args:
+          type: pd_ticks
+          amount: 0
+      - id: play_sound
+        args:
+          sound: ENTITY_BAT_TAKEOFF
+          volume: 0.8
+          pitch: 1.6
+      - id: send_message
+        args:
+          action_bar: true
+          message: "&b&lPERFECT DODGE &8┃ &fHit avoided!"
+
+  - id: set_points
+    triggers: [death, join]
+    args:
+      type: pd_ticks
+      amount: 0
+
+conditions: []

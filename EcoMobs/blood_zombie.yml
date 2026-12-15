@@ -1,0 +1,64 @@
+
+mob: "zombie health:40 attack-damage:5 follow-range:24"
+display-name: "&4&lBlood Zombie &8| &c%health%/%max_health% ♥"
+lifespan: 300 # Seconds
+
+equipment:
+  head: leather_helmet
+  chest: leather_chestplate
+
+custom-ai:
+  clear: false
+  target-goals: []
+  entity-goals: []
+
+effects:
+  damage-player:
+    - id: potion_effect
+      args:
+        effect: instant_damage
+        level: 1
+        duration: 1 # One tick
+        apply_to_player: false
+        particles: false
+        icon: false
+
+    - id: spawn_particle
+      args:
+        particle: "dust:bc102a:2"
+        amount: 14
+
+    - id: play_sound
+      args:
+        sound: ENTITY_PHANTOM_BITE
+        volume: 0.65
+        pitch: 0.85
+
+defence:
+  can-mount: false
+
+drops:
+  experience: 12
+  items:
+    - chance: 100
+      items:
+        - rotten_flesh
+    - chance: 15
+      items:
+        - redstone
+
+boss-bar:
+  enabled: true
+  color: red
+  style: progress
+  radius: 24
+
+spawn:
+  totem:
+    enabled: false
+  egg:
+    enabled: false
+  scheduled:
+    enabled: false
+
+conditions: []

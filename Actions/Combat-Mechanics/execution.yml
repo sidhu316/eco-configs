@@ -1,0 +1,31 @@
+# Execution | Actions Premium
+enabled: true
+
+effects:
+  - triggers: [melee_attack, bow_attack, trident_attack]
+    filters:
+      not_entities: [player, armor_stand]
+      # Invert >= 15% to require strictly less than 15% before impact.
+      not_above_health_percent: 15
+    effects:
+      - id: damage_multiplier
+        args:
+          multiplier: 1.5
+      - id: spawn_particle
+        args:
+          particle: "dust:b81022:2"
+          amount: 16
+      - id: play_sound
+        args:
+          sound: ENTITY_PLAYER_ATTACK_CRIT
+          volume: 0.8
+          pitch: 0.8
+      - id: send_message
+        args:
+          action_bar: true
+          message: "&4&lEXECUTION &8┃ &c+50% damage"
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL

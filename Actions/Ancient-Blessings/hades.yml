@@ -1,0 +1,36 @@
+# Ancient Blessings | Hades
+enabled: true
+
+effects:
+  - triggers:
+      - kill
+    filters:
+      not_entities:
+        - player
+        - armor_stand
+    args:
+      chance: 4
+      cooldown: 15
+      send_cooldown_message: false
+    effects:
+      - id: give_health
+        args:
+          amount: 4
+      - id: spawn_particle
+        args:
+          particle: soul
+          amount: 12
+      - id: play_sound
+        args:
+          sound: BLOCK_SOUL_SAND_BREAK
+          pitch: 0.8
+          volume: 0.9
+      - id: send_message
+        args:
+          message: "&5&l☠ HADES &8» &dYou absorbed a soul!"
+          action_bar: true
+
+conditions:
+  - id: in_gamemode
+    args:
+      gamemode: SURVIVAL
