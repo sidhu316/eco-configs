@@ -1,0 +1,40 @@
+# Thunder Creeper | EcoMobs
+# The normal creeper blast deals the damage. The lightning is a visual effect.
+
+mob: "creeper health:28 follow-range:24"
+display-name: "&b&lThunder Creeper &8| &f%health%/%max_health% ♥"
+lifespan: 300
+
+effects:
+  # EcoMobs runs this when the creeper damages a player.
+  # Smite uses the creeper's position because the mob is the effect victim.
+  damage-player:
+    - id: smite
+      args:
+        damage: 0
+
+    - id: spawn_particle
+      args:
+        particle: electric_spark
+        amount: 24
+
+drops:
+  experience: 10
+  items:
+    - chance: 100
+      items:
+        - gunpowder
+    - chance: 20
+      items:
+        - copper_ingot
+
+# Manual spawning only. No natural category, egg, totem, or schedule.
+spawn:
+  totem:
+    enabled: false
+  egg:
+    enabled: false
+  scheduled:
+    enabled: false
+
+conditions: []

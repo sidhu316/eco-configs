@@ -153,6 +153,15 @@ const configs = [
     "code": "# Runebound Ravager | EcoMobs\n# A manual-spawn arena boss with 160 HP and a purple boss bar.\n# It applies Weakness for four seconds, takes 35% less projectile damage, and can drop a diamond.\n\nmob: \"ravager health:160 attack-damage:12 follow-range:32\"\ndisplay-name: \"&5&lRunebound Ravager &8| &d%health%/%max_health% ♥\"\nlifespan: 600\n\n# Melee hits apply Weakness I to the player and spawn purple particles.\neffects:\n  damage-player:\n    - id: potion_effect\n      args:\n        effect: weakness\n        level: 1\n        duration: 80 # Four seconds\n        apply_to_player: true\n        particles: true\n        icon: true\n\n    - id: spawn_particle\n      args:\n        particle: \"dust:8b54db:2\"\n        amount: 16\n\n# Projectiles deal 65% of their normal damage before other reductions.\ndefence:\n  can-mount: false\n  damage-modifiers:\n    projectile: 0.65\n\n# Amethyst is guaranteed. The diamond has its own 20% roll.\ndrops:\n  experience: 40\n  items:\n    - chance: 100\n      items:\n        - amethyst_shard\n    - chance: 20\n      items:\n        - diamond\n\nboss-bar:\n  enabled: true\n  color: purple\n  style: notched_10\n  radius: 32\n\n# Natural spawning is omitted. Totems, eggs, and scheduled spawning are disabled.\nspawn:\n  totem:\n    enabled: false\n  egg:\n    enabled: false\n  scheduled:\n    enabled: false\n\nconditions: []\n"
   },
   {
+    "id": "thunder_creeper",
+    "name": "Thunder Creeper",
+    "group": "EcoMobs",
+    "path": "EcoMobs/thunder_creeper.yml",
+    "target": "plugins/EcoMobs/mobs/",
+    "info": "A manual-spawn 28 HP creeper. Its blast flashes with lightning when it damages a player.",
+    "code": "# Thunder Creeper | EcoMobs\n# The normal creeper blast deals the damage. The lightning is a visual effect.\n\nmob: \"creeper health:28 follow-range:24\"\ndisplay-name: \"&b&lThunder Creeper &8| &f%health%/%max_health% \u2665\"\nlifespan: 300\n\neffects:\n  # EcoMobs runs this when the creeper damages a player.\n  # Smite uses the creeper's position because the mob is the effect victim.\n  damage-player:\n    - id: smite\n      args:\n        damage: 0\n\n    - id: spawn_particle\n      args:\n        particle: electric_spark\n        amount: 24\n\ndrops:\n  experience: 10\n  items:\n    - chance: 100\n      items:\n        - gunpowder\n    - chance: 20\n      items:\n        - copper_ingot\n\n# Manual spawning only. No natural category, egg, totem, or schedule.\nspawn:\n  totem:\n    enabled: false\n  egg:\n    enabled: false\n  scheduled:\n    enabled: false\n\nconditions: []\n"
+  },
+  {
     "id": "copperback",
     "name": "Copperback",
     "group": "EcoPets",

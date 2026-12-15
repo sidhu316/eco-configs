@@ -19,6 +19,7 @@ notes={
 'blood_zombie':"A manual-spawn zombie with 40 HP and a red boss bar. It heals itself on hits and can drop redstone.",
 'dune_warden':"A manual-spawn husk with 48 HP and a yellow boss bar. Its hits slow players for three seconds.",
 'runebound_ravager':"A manual-spawn arena boss with 160 HP and a purple boss bar. It applies Weakness for four seconds, takes 35% less projectile damage, and can drop a diamond.",
+'thunder_creeper':'A manual-spawn 28 HP creeper. Its blast flashes with lightning when it damages a player.',
 'copperback':"This craftable mining pet levels up from natural copper ore. Its bonus ingot chance rises with level, and level 20 awards four copper blocks.",
 'moonmoth':"This craftable archery pet levels up from bow hits on phantoms, skeletons, strays, and bogged at night. It increases arrow damage against those mobs by 1% per level."}
 rows=[]
