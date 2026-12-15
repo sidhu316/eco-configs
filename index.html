@@ -88,6 +88,7 @@
       border-radius: 12px;
       background: var(--surface);
     }
+    .plugin { color: var(--muted); font-size: .76rem; font-weight: 650; }
     article[data-group="Combat Mechanics"] .category { color: #f5be99; }
     article[data-group="EcoMobs"] .category { color: #9ed9ef; }
     article p { color: var(--muted); font-size: .95rem; flex: 1; margin: 0 0 18px; }
@@ -132,9 +133,9 @@
   <main>
     <section class="hero" aria-labelledby="page-title">
       <div class="container">
-        <p class="eyebrow">Minecraft Java 1.21 · Actions &amp; EcoMobs</p>
+        <p class="eyebrow">Minecraft Java 1.21</p>
         <h1 id="page-title">Sid’s Eco Configs</h1>
-        <p>Add custom blessings, combat mechanics, and mobs to your server. Preview individual YAML files or download the complete pack.</p>
+        <p>YAML configurations for the <strong>Actions Premium</strong> and <strong>EcoMobs Premium</strong> plugins. Add custom blessings and combat mechanics with Actions, or spawn the Blood Zombie with EcoMobs.</p>
         <div class="row">
           <a class="button primary" href="downloads/Sid-Eco.zip" download>Download server pack</a>
           <button id="help">Installation guide</button>
@@ -177,7 +178,7 @@
 
   <template id="card">
     <article>
-      <span class="category"></span>
+      <div class="row spaced"><span class="category"></span><span class="plugin"></span></div>
       <h3></h3>
       <p></p>
       <div class="row card-actions">
@@ -226,6 +227,7 @@
         const card = cardTemplate.content.firstElementChild.cloneNode(true);
         card.dataset.group = config.group;
         card.querySelector('.category').textContent = config.group;
+        card.querySelector('.plugin').textContent = config.group === 'EcoMobs' ? 'EcoMobs Premium' : 'Actions Premium';
         card.querySelector('h3').textContent = config.name;
         card.querySelector('p').textContent = config.info;
 
