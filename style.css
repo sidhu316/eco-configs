@@ -107,6 +107,49 @@ pre {
 [hidden] { display: none !important; }
 @media (max-width: 560px) {
   .container { width: calc(100% - 32px); }
-  .toolbar input { max-width: none; }
-  .toolbar, #filters { width: 100%; }
+  .topbar .container { min-height: 54px; }
+  .topbar a, .card-actions a, footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .hero { padding-block: 34px; }
+  h1 { font-size: clamp(2.2rem, 9vw, 3.1rem); }
+  .hero p:not(.eyebrow) { margin-bottom: 20px; }
+  .hero .row { display: grid; gap: 8px; }
+  .hero .row > * { justify-content: center; }
+
+  .catalog { padding-block: 28px; }
+  .toolbar { display: grid; gap: 10px; }
+  #search { grid-row: 1; width: 100%; max-width: none; }
+  #filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #filters button {
+    justify-content: center;
+    padding-inline: 4px;
+    font-size: .875rem;
+  }
+  #cards { grid-template-columns: minmax(0, 1fr); }
+  article { padding: 16px; }
+  .card-actions { justify-content: space-between; }
+  .card-actions a { padding-inline: 8px; }
+
+  dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 100dvh;
+    margin: auto 0 0;
+    padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+  }
+  dialog h2 { font-size: 1.4rem; }
+  dialog pre { max-height: 44dvh; }
+  #tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #tools button, #tools .button { justify-content: center; }
+  #copy-status { grid-column: 1 / -1; }
+  #copy-status:empty { display: none; }
 }
