@@ -88,8 +88,6 @@
       border-radius: 12px;
       background: var(--surface);
     }
-    .plugin { color: var(--muted); font-size: .76rem; font-weight: 650; }
-    article[data-group="Combat Mechanics"] .category { color: #f5be99; }
     article[data-group="EcoMobs"] .category { color: #9ed9ef; }
     article p { color: var(--muted); font-size: .95rem; flex: 1; margin: 0 0 18px; }
     .card-actions { gap: 14px; font-size: .9rem; }
@@ -135,7 +133,7 @@
       <div class="container">
         <p class="eyebrow">Minecraft Java 1.21</p>
         <h1 id="page-title">Sid’s Eco Configs</h1>
-        <p>YAML configurations for the <strong>Actions</strong> and <strong>EcoMobs Premium</strong> plugins. Add custom blessings and combat mechanics with Actions, or spawn the Blood Zombie with EcoMobs.</p>
+        <p>YAML configurations for the <strong>Actions</strong> and <strong>EcoMobs Premium</strong> plugins. Browse 14 Actions configurations and the Blood Zombie for EcoMobs.</p>
         <div class="row">
           <a class="button primary" href="downloads/Sid-Eco.zip" download>Download server pack</a>
           <button id="help">Installation guide</button>
@@ -178,7 +176,7 @@
 
   <template id="card">
     <article>
-      <div class="row spaced"><span class="category"></span><span class="plugin"></span></div>
+      <span class="category"></span>
       <h3></h3>
       <p></p>
       <div class="row card-actions">
@@ -197,9 +195,10 @@
     const filters = get('#filters');
     const cards = get('#cards');
     const cardTemplate = get('#card');
+    const entries = configs.map(config => ({ ...config, group: config.group === 'EcoMobs' ? 'EcoMobs' : 'Actions' }));
     let selectedGroup = 'All';
 
-    for (const group of ['All', ...new Set(configs.map(config => config.group))]) {
+    for (const group of ['All', ...new Set(entries.map(config => config.group))]) {
       const button = document.createElement('button');
       button.textContent = group;
       button.addEventListener('click', () => {
@@ -211,7 +210,7 @@
 
     function render() {
       const query = search.value.trim().toLowerCase();
-      const visible = configs.filter(config =>
+      const visible = entries.filter(config =>
         (selectedGroup === 'All' || config.group === selectedGroup) &&
         [config.name, config.id, config.info, config.group].join(' ').toLowerCase().includes(query)
       );
@@ -220,14 +219,13 @@
         button.setAttribute('aria-pressed', String(button.textContent === selectedGroup));
       }
       get('#total').textContent = visible.length
-        ? visible.length + ' of ' + configs.length + ' configurations'
+        ? visible.length + ' of ' + entries.length + ' configurations'
         : 'No matching configurations. Try another search or category.';
 
       const items = visible.map(config => {
         const card = cardTemplate.content.firstElementChild.cloneNode(true);
         card.dataset.group = config.group;
-        card.querySelector('.category').textContent = config.group;
-        card.querySelector('.plugin').textContent = config.group === 'EcoMobs' ? 'EcoMobs Premium' : 'Actions';
+        card.querySelector('.category').textContent = config.group === 'EcoMobs' ? 'EcoMobs Premium' : 'Actions';
         card.querySelector('h3').textContent = config.name;
         card.querySelector('p').textContent = config.info;
 

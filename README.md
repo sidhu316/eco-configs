@@ -6,8 +6,7 @@ A collection of 15 YAML configurations for Minecraft Java 1.21.x servers using A
 
 | Collection | Includes |
 | --- | --- |
-| [Ancient Blessings](Actions/Ancient-Blessings/) | Nine blessings for gathering, combat, and movement |
-| [Combat Mechanics](Actions/Combat-Mechanics/) | Bloodlust, Combo, Execution, Last Stand, and Perfect Dodge |
+| [Actions](Actions/) | 14 YAML configurations for gathering, combat, and movement |
 | [EcoMobs](EcoMobs/) | Blood Zombie, a manually spawned 40 HP zombie that heals when it hits a player |
 
 ## Install
