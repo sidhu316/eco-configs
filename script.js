@@ -60,7 +60,7 @@ function openPreview(config) {
     : 'Back up your configurations. Extract the pack at your server root, or copy individual files to the matching folder. Midas and Gaia require a Vault economy.';
   preview.textContent = config ? config.code : [
     'Actions', 'plugins/Actions/actions/', '/actions reload', '',
-    'EcoMobs', 'plugins/EcoMobs/mobs/', '/ecomobs reload', '/ecomobs spawn blood_zombie', '/ecomobs spawn dune_warden', '',
+    'EcoMobs', 'plugins/EcoMobs/mobs/', '/ecomobs reload', '/ecomobs spawn blood_zombie', '/ecomobs spawn dune_warden', '/ecomobs spawn runebound_ravager', '',
     'EcoPets', 'plugins/EcoPets/pets/'
   ].join('\n');
   if (config) get('#save').href = config.path;

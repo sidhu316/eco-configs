@@ -144,6 +144,15 @@ const configs = [
     "code": "mob: \"husk health:48 attack-damage:6 follow-range:24\"\ndisplay-name: \"&6&lDune Warden &8| &e%health%/%max_health% \u2665\"\nlifespan: 300\n\nequipment:\n  chest: chainmail_chestplate\n\neffects:\n  damage-player:\n    - id: potion_effect\n      args:\n        effect: slowness\n        level: 1\n        duration: 60 # Three seconds\n        apply_to_player: true\n        particles: true\n        icon: true\n\ndefence:\n  can-mount: false\n\ndrops:\n  experience: 16\n  items:\n    - chance: 100\n      items:\n        - sandstone\n    - chance: 15\n      items:\n        - gold_ingot\n\nboss-bar:\n  enabled: true\n  color: yellow\n  style: progress\n  radius: 24\n\nspawn:\n  totem:\n    enabled: false\n  egg:\n    enabled: false\n  scheduled:\n    enabled: false\n\nconditions: []\n"
   },
   {
+    "id": "runebound_ravager",
+    "name": "Runebound Ravager",
+    "group": "EcoMobs",
+    "path": "EcoMobs/runebound_ravager.yml",
+    "target": "plugins/EcoMobs/mobs/",
+    "info": "A 160 HP arena boss with heavy melee hits, Weakness on hit, and 35% projectile damage reduction.",
+    "code": "mob: \"ravager health:160 attack-damage:12 follow-range:32\"\ndisplay-name: \"&5&lRunebound Ravager &8| &d%health%/%max_health% \u2665\"\nlifespan: 600\n\neffects:\n  damage-player:\n    - id: potion_effect\n      args:\n        effect: weakness\n        level: 1\n        duration: 80 # Four seconds\n        apply_to_player: true\n        particles: true\n        icon: true\n\n    - id: spawn_particle\n      args:\n        particle: \"dust:8b54db:2\"\n        amount: 16\n\ndefence:\n  can-mount: false\n  damage-modifiers:\n    projectile: 0.65\n\ndrops:\n  experience: 40\n  items:\n    - chance: 100\n      items:\n        - amethyst_shard\n    - chance: 20\n      items:\n        - diamond\n\nboss-bar:\n  enabled: true\n  color: purple\n  style: notched_10\n  radius: 32\n\nspawn:\n  totem:\n    enabled: false\n  egg:\n    enabled: false\n  scheduled:\n    enabled: false\n\nconditions: []\n"
+  },
+  {
     "id": "copperback",
     "name": "Copperback",
     "group": "EcoPets",

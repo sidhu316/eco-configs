@@ -18,6 +18,7 @@ notes={
 'perfect_dodge':'Start sneaking just before impact for a chance to avoid a hit.',
 'blood_zombie':'A 40 HP zombie that heals when it hits a player. Manual spawn only.',
 'dune_warden':'A 48 HP husk that slows players for three seconds on hit. Manual spawn only.',
+'runebound_ravager':'A 160 HP arena boss with heavy melee hits, Weakness on hit, and 35% projectile damage reduction.',
 'copperback':'Levels up from mining natural copper ore and can reward bonus copper ingots.',
 'moonmoth':'Levels up from bow hits on specific mobs at night and boosts arrow damage.'}
 rows=[]

@@ -1,0 +1,50 @@
+mob: "ravager health:160 attack-damage:12 follow-range:32"
+display-name: "&5&lRunebound Ravager &8| &d%health%/%max_health% ♥"
+lifespan: 600
+
+effects:
+  damage-player:
+    - id: potion_effect
+      args:
+        effect: weakness
+        level: 1
+        duration: 80 # Four seconds
+        apply_to_player: true
+        particles: true
+        icon: true
+
+    - id: spawn_particle
+      args:
+        particle: "dust:8b54db:2"
+        amount: 16
+
+defence:
+  can-mount: false
+  damage-modifiers:
+    projectile: 0.65
+
+drops:
+  experience: 40
+  items:
+    - chance: 100
+      items:
+        - amethyst_shard
+    - chance: 20
+      items:
+        - diamond
+
+boss-bar:
+  enabled: true
+  color: purple
+  style: notched_10
+  radius: 32
+
+spawn:
+  totem:
+    enabled: false
+  egg:
+    enabled: false
+  scheduled:
+    enabled: false
+
+conditions: []
